@@ -1,0 +1,84 @@
+# пользователи и аутентификация
+POST   /api/v1/auth/register
+POST   /api/v1/auth/login
+POST   /api/v1/auth/logout
+POST   /api/v1/auth/refresh-token
+POST   /api/v1/auth/password-reset
+POST   /api/v1/auth/password-reset/confirm
+GET    /api/v1/users/me
+PUT    /api/v1/users/me
+DELETE /api/v1/users/me
+
+# задачи
+GET    /api/v1/tasks
+POST   /api/v1/tasks
+GET    /api/v1/tasks/<task_id>
+PUT    /api/v1/tasks/<task_id>
+PATCH  /api/v1/tasks/<task_id>
+DELETE /api/v1/tasks/<task_id>
+
+# списки задач
+GET    /api/v1/lists
+POST   /api/v1/lists
+GET    /api/v1/lists/<list_id>
+PUT    /api/v1/lists/<list_id>
+DELETE /api/v1/lists/<list_id>
+GET    /api/v1/lists/<list_id>/tasks
+
+# теги / метки
+GET    /api/v1/tags
+POST   /api/v1/tags
+GET    /api/v1/tags/<tag_id>
+PUT    /api/v1/tags/<tag_id>
+DELETE /api/v1/tags/<tag_id>
+GET    /api/v1/tags/<tag_id>/tasks
+
+# подзадачи
+GET    /api/v1/tasks/<task_id>/subtasks
+POST   /api/v1/tasks/<task_id>/subtasks
+GET    /api/v1/tasks/<task_id>/subtasks/<subtask_id>
+PUT    /api/v1/tasks/<task_id>/subtasks/<subtask_id>
+DELETE /api/v1/tasks/<task_id>/subtasks/<subtask_id>
+
+# комментарии к задачам 
+GET    /api/v1/tasks/<task_id>/comments
+POST   /api/v1/tasks/<task_id>/comments
+DELETE /api/v1/tasks/<task_id>/comments/<comment_id>
+
+# корзина и архивация
+GET    /api/v1/archive/tasks
+GET    /api/v1/trash/tasks
+POST   /api/v1/trash/tasks/<task_id>/restore
+DELETE /api/v1/trash/tasks/clear
+
+
+import re
+
+routes_regex = [
+    # аутентификация и пользователи
+    (r'^api/v1/auth/register/$', 'register'),
+    (r'^api/v1/auth/login/$', 'login'),
+    (r'^api/v1/auth/logout/$', 'logout'),
+    (r'^api/v1/auth/refresh-token/$', 'refresh_token'),
+    (r'^api/v1/auth/password-reset/$', 'password_reset'),
+    (r'^api/v1/auth/password-reset/confirm/$', 'password_reset_confirm'),
+    (r'^api/v1/users/me/$', 'user_profile'),
+
+    # задачи
+    (r'^api/v1/tasks/$', 'task_list_create'),
+    (r'^api/v1/tasks/(?P<task_id>\d+)/$', 'task_detail_update_delete'),
+
+    # списки задач
+    (r'^api/v1/lists/$', 'list_index_create'),
+    (r'^api/v1/lists/(?P<list_id>\d+)/$', 'list_detail_update_delete'),
+    (r'^api/v1/lists/(?P<list_id>\d+)/tasks/$', 'list_tasks'),
+
+    # теги
+    (r'^api/v1/tags/$', 'tag_list_create'),
+    (r'^api/v1/tags/(?P<tag_id>\d+)/$', 'tag_detail_update_delete'),
+    (r'^api/v1/tags/(?P<tag_id>\d+)/tasks/$', 'tag_tasks'),
+
+    # подзадачи
+    (r'^api/v1/tasks/(?P<task_id>\d+)/subtasks/$', 'subtask_list_create'),
+    (r'^api/v1/tasks/(?P<task_id>\d+)/subtasks/(?P<subtask_id>\d+)/$', 'subtask_detail_update_delete'),
+]
